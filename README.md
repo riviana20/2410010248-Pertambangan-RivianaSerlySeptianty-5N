@@ -84,9 +84,6 @@ Format waktu pada modul **Hauling**: `yyyy-MM-dd HH:mm:ss` (contoh: `2026-12-05 
 
 ## Tampilan
 
-Tambahkan tangkapan layar di sini, misalnya:
-
-```
 <img width="1600" height="900" alt="menuutama" src="https://github.com/user-attachments/assets/a7972897-5aa3-479f-bf6d-9b52ed5b256d" />
 
 <img width="1600" height="900" alt="cheklist" src="https://github.com/user-attachments/assets/4d2c1b55-b60e-4649-9bee-87da4297274e" />
@@ -94,8 +91,6 @@ Tambahkan tangkapan layar di sini, misalnya:
 <img width="1600" height="900" alt="hauling" src="https://github.com/user-attachments/assets/c7f9877a-3ecb-4e0e-831f-b6a39bf2695f" />
 
 <img width="1600" height="900" alt="trouble" src="https://github.com/user-attachments/assets/6c0f66b7-cb8c-405f-8af2-5d884fd2db15" />
-
-```
 
 ## Penulis
 
