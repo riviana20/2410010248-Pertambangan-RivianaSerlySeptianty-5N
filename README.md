@@ -56,7 +56,7 @@ Skrip lengkap (struktur tabel dan data contoh) tersedia di file [`pertambangan_2
 
 1. **Clone repository**
    ```bash
-   git clone https://github.com/<username>/Pertambangan.git
+   git clone https://github.com/riviana20/Pertambangan.git
    ```
 2. **Jalankan MySQL** (misalnya lewat XAMPP), buka phpMyAdmin, lalu klik tab **Import** dan pilih file `pertambangan_2410010248.sql`. Database, tabel, dan data contoh akan terbuat otomatis.
 3. **Buka project** `Pertambangan` di NetBeans (`File > Open Project`).
@@ -87,8 +87,11 @@ Format waktu pada modul **Hauling**: `yyyy-MM-dd HH:mm:ss` (contoh: `2026-12-05 
 Tambahkan tangkapan layar di sini, misalnya:
 
 ```
-![Menu Utama](screenshots/menu-utama.png)
-![Hauling](screenshots/hauling.png)
+<img width="1600" height="900" alt="menuutama" src="https://github.com/user-attachments/assets/a7972897-5aa3-479f-bf6d-9b52ed5b256d" />
+<img width="1600" height="900" alt="cheklist" src="https://github.com/user-attachments/assets/4d2c1b55-b60e-4649-9bee-87da4297274e" />
+<img width="1600" height="900" alt="hauling" src="https://github.com/user-attachments/assets/c7f9877a-3ecb-4e0e-831f-b6a39bf2695f" />
+<img width="1600" height="900" alt="trouble" src="https://github.com/user-attachments/assets/6c0f66b7-cb8c-405f-8af2-5d884fd2db15" />
+
 ```
 
 ## Penulis
