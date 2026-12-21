@@ -1,4 +1,4 @@
-# Aplikasi Pertambangan (CRUD Java Swing + MySQL)
+<img width="1917" height="1078" alt="Screenshot 2026-12-21 190003" src="https://github.com/user-attachments/assets/24969553-cf0b-4fdb-96f5-593f6512be27" /># Aplikasi Pertambangan (CRUD Java Swing + MySQL)
 
 Aplikasi desktop berbasis **Java Swing (NetBeans)** untuk mengelola data operasional pertambangan: **Check List Unit**, **Hauling**, dan **Trouble Unit**. Data disimpan di database MySQL `pertambangan_2410010248` dan diakses lewat JDBC.
 
@@ -88,13 +88,17 @@ Format waktu pada modul **Hauling**: `yyyy-MM-dd HH:mm:ss` (contoh: `2026-12-05 
 
 ## Tampilan
 
-<img width="1600" height="900" alt="menuutama" src="https://github.com/user-attachments/assets/a7972897-5aa3-479f-bf6d-9b52ed5b256d" />
+<img width="1920" height="1080" alt="Screenshot (1391)" src="https://github.com/user-attachments/assets/8e5d44e1-1aec-4c54-9969-a9432f08147b" />
 
-<img width="1600" height="900" alt="cheklist" src="https://github.com/user-attachments/assets/4d2c1b55-b60e-4649-9bee-87da4297274e" />
+<img width="1920" height="1080" alt="Screenshot (1392)" src="https://github.com/user-attachments/assets/85ac8a0d-03e6-477b-8f75-1125ad80335b" />
 
-<img width="1600" height="900" alt="hauling" src="https://github.com/user-attachments/assets/c7f9877a-3ecb-4e0e-831f-b6a39bf2695f" />
+<img width="1920" height="1080" alt="Screenshot (1393)" src="https://github.com/user-attachments/assets/41d527f2-51d1-477f-920d-360622532ab2" />
 
-<img width="1600" height="900" alt="trouble" src="https://github.com/user-attachments/assets/6c0f66b7-cb8c-405f-8af2-5d884fd2db15" />
+<img width="1920" height="1080" alt="Screenshot (1395)" src="https://github.com/user-attachments/assets/3f7aff56-2e63-4599-a2b0-9d60338bdb86" />
+
+<img width="1920" height="1080" alt="Screenshot (1398)" src="https://github.com/user-attachments/assets/94c41f0c-f9f9-4b01-bbe4-6c205eadc8a2" />
+
+<img width="1917" height="1078" alt="Screenshot 2026-12-21 190003" src="https://github.com/user-attachments/assets/1d5eb7b4-2758-4b3b-9e23-224325fe2580" />
 
 ## Penulis
 
