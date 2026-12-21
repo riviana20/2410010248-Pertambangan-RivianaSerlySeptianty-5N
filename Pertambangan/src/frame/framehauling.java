@@ -92,12 +92,14 @@ public class framehauling extends javax.swing.JFrame {
         btnHapus = new javax.swing.JButton();
         btnBersih = new javax.swing.JButton();
         btnTutup = new javax.swing.JButton();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        tabelHauling = new javax.swing.JTable();
         txtDumping = new javax.swing.JTextField();
         txtLokasiLoading = new javax.swing.JTextField();
         txtLokasiHauling = new javax.swing.JTextField();
         txtWaktu = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tabelHauling = new javax.swing.JTable();
+        lblCari = new javax.swing.JLabel();
+        txtcari = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -150,14 +152,19 @@ public class framehauling extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(tabelHauling);
 
+        lblCari.setText("Cari Data");
+
+        txtcari.addActionListener(this::txtcariActionPerformed);
+        txtcari.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtcariKeyPressed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 450, Short.MAX_VALUE)
-                .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(lblJudul)
@@ -165,6 +172,9 @@ public class framehauling extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 450, Short.MAX_VALUE)
+                        .addContainerGap())
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -188,17 +198,24 @@ public class framehauling extends javax.swing.JFrame {
                         .addGap(18, 18, 18))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel7)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(btnSimpan)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnUbah)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnHapus)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnBersih)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnTutup)))
+                                .addComponent(lblCari)
+                                .addGap(18, 18, 18)
+                                .addComponent(txtcari))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel7)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(btnSimpan)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(btnUbah)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(btnHapus)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(btnBersih)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(btnTutup)))
+                                .addGap(0, 0, Short.MAX_VALUE)))
                         .addContainerGap())))
         );
         layout.setVerticalGroup(
@@ -243,7 +260,11 @@ public class framehauling extends javax.swing.JFrame {
                     .addComponent(txtWaktu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblCari)
+                    .addComponent(txtcari, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(45, Short.MAX_VALUE))
         );
 
         pack();
@@ -399,6 +420,45 @@ public class framehauling extends javax.swing.JFrame {
         txtWaktu.setText(ambil(index, 5));
     }//GEN-LAST:event_tabelHaulingMouseClicked
 
+    private void txtcariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtcariKeyPressed
+        try {
+                DefaultTableModel model = new DefaultTableModel();
+            model.addColumn("ID");
+            model.addColumn("Loading");
+            model.addColumn("Dumping");
+            model.addColumn("Lokasi Loading");
+            model.addColumn("Lokasi Hauling");
+            model.addColumn("Waktu");
+
+            String t = txtcari.getText();
+            String cari = "select * from hauling where id like '%" + t + "%'"
+                    + " or loading like '%" + t + "%'"
+                    + " or dumping like '%" + t + "%'"
+                    + " or lokasi_loading like '%" + t + "%'"
+                    + " or lokasi_hauling like '%" + t + "%'";
+
+            Statement sql = perintah.koneksiDB.createStatement();
+            ResultSet data = sql.executeQuery(cari);
+            while (data.next()) {
+                Object[] baris = {
+                    data.getString("id"),
+                    data.getString("loading"),
+                    data.getString("dumping"),
+                    data.getString("lokasi_loading"),
+                    data.getString("lokasi_hauling"),
+                    waktuTampil(data.getString("waktu"))
+                };
+                model.addRow(baris);
+            }
+            tabelHauling.setModel(model);
+        } catch (Exception e) {
+        }
+    }//GEN-LAST:event_txtcariKeyPressed
+
+    private void txtcariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtcariActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtcariActionPerformed
+
     private String ambil(int baris, int kolom) {
         Object nilai = tabelHauling.getValueAt(baris, kolom);
         return nilai == null ? "" : nilai.toString();
@@ -444,6 +504,7 @@ public class framehauling extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblCari;
     private javax.swing.JLabel lblJudul;
     private javax.swing.JTable tabelHauling;
     private javax.swing.JTextField txtDumping;
@@ -452,5 +513,6 @@ public class framehauling extends javax.swing.JFrame {
     private javax.swing.JTextField txtLokasiHauling;
     private javax.swing.JTextField txtLokasiLoading;
     private javax.swing.JTextField txtWaktu;
+    private javax.swing.JTextField txtcari;
     // End of variables declaration//GEN-END:variables
 }

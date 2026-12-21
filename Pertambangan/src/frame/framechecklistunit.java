@@ -76,6 +76,8 @@ public class framechecklistunit extends javax.swing.JFrame {
         btnTutup = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tabelChecklist = new javax.swing.JTable();
+        lblCari = new javax.swing.JLabel();
+        txtcari = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -118,43 +120,59 @@ public class framechecklistunit extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(tabelChecklist);
 
+        lblCari.setText("Cari Data");
+
+        txtcari.addActionListener(this::txtcariActionPerformed);
+        txtcari.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtcariKeyPressed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 400, Short.MAX_VALUE)
-                .addContainerGap())
-            .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(lblId, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(txtId)
-                                .addGap(18, 18, 18)
-                                .addComponent(btnCari))
+                                .addContainerGap()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(lblId, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(txtId)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(btnCari))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(lblListUnit)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(txtListUnit))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(btnSimpan)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(btnUbah)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(btnHapus)
+                                        .addGap(6, 6, 6)
+                                        .addComponent(btnBersih)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(btnTutup))))
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(lblListUnit)
-                                .addGap(18, 18, 18)
-                                .addComponent(txtListUnit))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(btnSimpan)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnUbah)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnHapus)
-                                .addGap(6, 6, 6)
-                                .addComponent(btnBersih)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnTutup))))
+                                .addGap(157, 157, 157)
+                                .addComponent(lblJudul)))
+                        .addGap(0, 15, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(157, 157, 157)
-                        .addComponent(lblJudul)))
-                .addContainerGap(21, Short.MAX_VALUE))
+                        .addContainerGap()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 400, Short.MAX_VALUE)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(lblCari)
+                                .addGap(18, 18, 18)
+                                .addComponent(txtcari)))))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -179,7 +197,11 @@ public class framechecklistunit extends javax.swing.JFrame {
                     .addComponent(btnTutup))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblCari, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtcari, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(50, Short.MAX_VALUE))
         );
 
         pack();
@@ -285,6 +307,34 @@ public class framechecklistunit extends javax.swing.JFrame {
         txtListUnit.setText(ambil(index, 1));
     }//GEN-LAST:event_tabelChecklistMouseClicked
 
+    private void txtcariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtcariActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtcariActionPerformed
+
+    private void txtcariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtcariKeyPressed
+        try {
+                DefaultTableModel model = new DefaultTableModel();
+            model.addColumn("ID");
+            model.addColumn("List Unit");
+
+            String t = txtcari.getText();
+            String cari = "select * from check_list_unit where id like '%" + t + "%'"
+                    + " or list_unit like '%" + t + "%'";
+
+            Statement sql = perintah.koneksiDB.createStatement();
+            ResultSet data = sql.executeQuery(cari);
+            while (data.next()) {
+                Object[] baris = {
+                    data.getString("id"),
+                    data.getString("list_unit")
+                };
+                model.addRow(baris);
+            }
+            tabelChecklist.setModel(model);
+        } catch (Exception e) {
+        }
+    }//GEN-LAST:event_txtcariKeyPressed
+
     private String ambil(int baris, int kolom) {
         Object nilai = tabelChecklist.getValueAt(baris, kolom);
         return nilai == null ? "" : nilai.toString();
@@ -323,11 +373,13 @@ public class framechecklistunit extends javax.swing.JFrame {
     private javax.swing.JButton btnTutup;
     private javax.swing.JButton btnUbah;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblCari;
     private javax.swing.JLabel lblId;
     private javax.swing.JLabel lblJudul;
     private javax.swing.JLabel lblListUnit;
     private javax.swing.JTable tabelChecklist;
     private javax.swing.JTextField txtId;
     private javax.swing.JTextField txtListUnit;
+    private javax.swing.JTextField txtcari;
     // End of variables declaration//GEN-END:variables
 }

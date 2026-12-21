@@ -62,11 +62,13 @@ public class frametroubleunit extends javax.swing.JFrame {
         btnHapus = new javax.swing.JButton();
         btnBersih = new javax.swing.JButton();
         btnTutup = new javax.swing.JButton();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        tabelTrouble = new javax.swing.JTable();
         txtId = new javax.swing.JTextField();
         btnCari = new javax.swing.JButton();
         txtKeterangan = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tabelTrouble = new javax.swing.JTable();
+        lblcari = new javax.swing.JLabel();
+        txtcari = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -91,6 +93,9 @@ public class frametroubleunit extends javax.swing.JFrame {
         btnTutup.setText("Tutup");
         btnTutup.addActionListener(this::btnTutupActionPerformed);
 
+        btnCari.setText("Cari");
+        btnCari.addActionListener(this::btnCariActionPerformed);
+
         tabelTrouble.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -106,47 +111,60 @@ public class frametroubleunit extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(tabelTrouble);
 
-        btnCari.setText("Cari");
-        btnCari.addActionListener(this::btnCariActionPerformed);
+        lblcari.setText("Cari Data");
+
+        txtcari.addActionListener(this::txtcariActionPerformed);
+        txtcari.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtcariKeyPressed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 400, Short.MAX_VALUE)
-                .addContainerGap())
-            .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(172, 172, 172)
-                        .addComponent(lblJudul))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(172, 172, 172)
+                                .addComponent(lblJudul))
+                            .addGroup(layout.createSequentialGroup()
+                                .addContainerGap()
+                                .addComponent(btnSimpan)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnUbah)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnHapus)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnBersih)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnTutup))
+                            .addGroup(layout.createSequentialGroup()
+                                .addContainerGap()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                        .addComponent(lblKeterangan)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(txtKeterangan))
+                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                        .addComponent(lblId, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(btnCari)))))
+                        .addGap(0, 4, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(btnSimpan)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnUbah)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnHapus)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnBersih)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnTutup))
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                                .addComponent(lblKeterangan)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 400, Short.MAX_VALUE)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(lblcari)
                                 .addGap(18, 18, 18)
-                                .addComponent(txtKeterangan))
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                                .addComponent(lblId, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(btnCari)))))
-                .addContainerGap(10, Short.MAX_VALUE))
+                                .addComponent(txtcari)))))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -171,7 +189,11 @@ public class frametroubleunit extends javax.swing.JFrame {
                     .addComponent(btnTutup))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblcari)
+                    .addComponent(txtcari, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(12, Short.MAX_VALUE))
         );
 
         pack();
@@ -279,6 +301,34 @@ public class frametroubleunit extends javax.swing.JFrame {
         txtKeterangan.setText(ambil(index, 1));
     }//GEN-LAST:event_tabelTroubleMouseClicked
 
+    private void txtcariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtcariKeyPressed
+        try {
+                DefaultTableModel model = new DefaultTableModel();
+            model.addColumn("ID");
+            model.addColumn("Keterangan");
+
+            String t = txtcari.getText();
+            String cari = "select * from trouble_unit where id like '%" + t + "%'"
+                    + " or keterangan_unit like '%" + t + "%'";
+
+            Statement sql = perintah.koneksiDB.createStatement();
+            ResultSet data = sql.executeQuery(cari);
+            while (data.next()) {
+                Object[] baris = {
+                    data.getString("id"),
+                    data.getString("keterangan_unit")
+                };
+                model.addRow(baris);
+            }
+            tabelTrouble.setModel(model);
+        } catch (Exception e) {
+        }
+    }//GEN-LAST:event_txtcariKeyPressed
+
+    private void txtcariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtcariActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtcariActionPerformed
+
     private String ambil(int baris, int kolom) {
         Object nilai = tabelTrouble.getValueAt(baris, kolom);
         return nilai == null ? "" : nilai.toString();
@@ -320,8 +370,10 @@ public class frametroubleunit extends javax.swing.JFrame {
     private javax.swing.JLabel lblId;
     private javax.swing.JLabel lblJudul;
     private javax.swing.JLabel lblKeterangan;
+    private javax.swing.JLabel lblcari;
     private javax.swing.JTable tabelTrouble;
     private javax.swing.JTextField txtId;
     private javax.swing.JTextField txtKeterangan;
+    private javax.swing.JTextField txtcari;
     // End of variables declaration//GEN-END:variables
 }
