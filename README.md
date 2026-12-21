@@ -1,4 +1,4 @@
-<img width="1917" height="1078" alt="Screenshot 2026-12-21 190003" src="https://github.com/user-attachments/assets/24969553-cf0b-4fdb-96f5-593f6512be27" /># Aplikasi Pertambangan (CRUD Java Swing + MySQL)
+# Aplikasi Pertambangan (CRUD Java Swing + MySQL)
 
 Aplikasi desktop berbasis **Java Swing (NetBeans)** untuk mengelola data operasional pertambangan: **Check List Unit**, **Hauling**, dan **Trouble Unit**. Data disimpan di database MySQL `pertambangan_2410010248` dan diakses lewat JDBC.
 
